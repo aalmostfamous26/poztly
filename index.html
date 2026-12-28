@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poztly</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Open Poztly, or add it to your home screen.">
+<meta name="apple-mobile-web-app-title" content="Poztly">
+<meta name="theme-color" content="#14202B">
+<meta property="og:title" content="Poztly">
+<meta property="og:image" content="https://aalmostfamous26.github.io/poztly/link-picture.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;background:#14202B;color:#fff;font:18px/1.5 system-ui,sans-serif;display:grid;place-items:center;padding:32px 20px}
+main{width:100%;max-width:420px;display:grid;gap:22px}
+h1{margin:0 0 6px}h1 img{display:block;height:84px;max-width:100%}
+.open{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:16px;background:#F4E04D;color:#14202B;font-weight:700;font-size:20px;text-decoration:none}
+h2{font-size:19px;margin:10px 0 0}ol{margin:0;padding-left:24px;display:grid;gap:8px}
+p{margin:0;color:#B9C7D2;font-size:16px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1><img src="logo.svg" alt="Poztly"></h1>
+<a class="open" id="open" href="https://claude.ai/artifact/CP6Zc7yCqnqUgxTarsoHJQ">Open Poztly</a>
+<section data-for="ios"><h2>Add it to your iPhone or iPad</h2><ol><li>Open this page in Safari.</li><li>Press Share, then Add to Home Screen.</li><li>Press Add.</li></ol></section>
+<section data-for="android"><h2>Add it to your Android phone</h2><ol><li>Open this page in Chrome.</li><li>Press the three dots, then Add to Home screen.</li><li>Press Add or Install.</li></ol></section>
+<section data-for="desktop"><h2>Add it to your computer</h2><ol><li>Open this page in Chrome or Edge.</li><li>Press the install icon at the end of the address bar.</li><li>Press Install.</li></ol></section>
+<p>You need a Claude account and permission from the owner to use Poztly.</p>
+</main>
+<script>
+{
+const ua=navigator.userAgent,touchMac=/Macintosh/.test(ua)&&navigator.maxTouchPoints>1;
+const d=/iPhone|iPad|iPod/.test(ua)||touchMac?'ios':/Android/.test(ua)?'android':'desktop';
+document.querySelectorAll('[data-for]').forEach(s=>s.hidden=s.dataset.for!==d);
+// Opened from an installed icon: go straight to the app.
+const installed=navigator.standalone===true||matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches;
+if(installed)location.replace(document.getElementById('open').href);
+}
+</script>
+</body>
+</html>
